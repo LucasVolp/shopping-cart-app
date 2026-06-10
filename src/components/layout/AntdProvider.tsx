@@ -1,13 +1,10 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { ConfigProvider } from 'antd';
 import ptBR from 'antd/locale/pt_BR';
 
-export default function AntdProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AntdProvider({ children }: { children: ReactNode }) {
   return (
     <ConfigProvider
       locale={ptBR}
