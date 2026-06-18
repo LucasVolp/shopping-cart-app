@@ -21,6 +21,7 @@ export interface Product {
   description: string;
   price: number;
   quantity_available: number;
+  image_url?: string | null;
   category: Pick<Category, 'id' | 'name'>;
   created_at: string;
   updated_at: string;
