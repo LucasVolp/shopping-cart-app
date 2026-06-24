@@ -30,3 +30,6 @@ export const removeCartItem = (userId: string, itemId: string) =>
 
 export const clearCart = (userId: string) =>
   request<Cart>(`/cart/${userId}/items`, { method: 'DELETE' });
+
+export const undoCartAction = (userId: string) =>
+  request<Cart>(`/cart/${userId}/undo`, { method: 'POST' });
