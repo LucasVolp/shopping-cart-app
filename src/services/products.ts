@@ -1,11 +1,23 @@
 import { request } from './api';
 import type { Product, CreateProductPayload, UpdateProductPayload } from '@/types';
 
-export const getProducts = () =>
-  request<Product[]>('/products/', { next: { revalidate: 60 } });
+export interface ProductFilterParams {
+  sort_by?: 'name' | 'price';
+  order?: 'asc' | 'desc';
+  search?: string;
+}
+
+export const getProducts = (params?: ProductFilterParams) => {
+  const query = new URLSearchParams();
+  if (params?.sort_by) query.set('sort_by', params.sort_by);
+  if (params?.order) query.set('order', params.order);
+  if (params?.search) query.set('search', params.search);
+  const qs = query.toString();
+  return request<Product[]>(qs ? `/products/?${qs}` : '/products/');
+};
 
 export const getProductById = (id: string) =>
-  request<Product>(`/products/${id}`, { next: { revalidate: 60 } });
+  request<Product>(`/products/${id}`);
 
 export const createProduct = (payload: CreateProductPayload) =>
   request<Product>('/products/', {
